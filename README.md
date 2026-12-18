@@ -31,7 +31,7 @@ nvup is a single portable .exe (about 430 KB) written in Rust with no third-part
 - System tray resident with balloon notifications when a new driver is released, once per version
 - GUI with download progress, plus a CLI with JSON output and exit codes for scripts
 - Clean install, HD Audio, and PhysX options
-- Portable: one .exe, no installer, no account, no telemetry
+- Portable single .exe, with an optional installer. No account, no telemetry
 - 20 UI languages with automatic detection
 
 ### Why
@@ -46,7 +46,7 @@ The NVIDIA App and GeForce Experience never get installed. Existing HD Audio and
 
 ### Quick start
 
-Download `nvup.exe` from Releases and run it. Double-clicking works: it checks for an update and asks before installing.
+Download `nvup-0.8.0-setup.exe` from Releases for the installer (per-user, no admin rights needed, optional tray autostart), or `nvup.exe` for the portable version. Double-clicking works: it checks for an update and asks before installing.
 
 For the tray resident and GUI:
 
@@ -158,32 +158,32 @@ nvup is not affiliated with NVIDIA. NVIDIA, GeForce, and related names belong to
 
 ## 日本語
 
-NVIDIA AppなしでGeForceドライバーを更新する、Windows 10/11向けの軽量ドライバーアップデーター。NVIDIA公式のGame Ready／Studioドライバーをダウンロードし、ディスプレイドライバーだけをサイレントインストールする。GeForce Experienceもアカウントも不要。Rust製、外部クレートなし、単一exe（約430KB）。Windows 7 Aero風のGUI、新版を通知するトレイ常駐、CLI付き。UIは20言語対応で、Windowsの表示言語に追従する。
+NVIDIA AppなしでGeForceドライバーを更新できる、Windows 10/11向けの軽量ドライバーアップデーターです。NVIDIA公式のGame Ready／Studioドライバーをダウンロードし、ディスプレイドライバーだけをサイレントインストールします。GeForce Experienceもアカウントも不要です。Rust製で外部クレートはなく、単一exe（約430KB）で動作します。Windows 7 Aero風のGUI、新版を通知するトレイ常駐、CLIを備えています。UIは20言語に対応し、Windowsの表示言語に追従します。
 
 ### 特徴
 
-- ドライバー本体だけをインストール。NVIDIA AppもGeForce Experienceも入らない
-- Game Ready／Studio両対応。WHQL版のみでベータ版は除外
-- ダウンロード先はNVIDIA公式（`*.download.nvidia.com`）のみ。実行前にAuthenticode署名を検証
-- トレイ常駐が6時間ごとにチェックし、新版が出たらバルーン通知（同じ版は1回だけ）
-- GUIはダウンロード進捗付き。CLIはJSON出力と終了コードでスクリプト連携可能
-- クリーンインストール、HD Audio、PhysXのオプション
-- ポータブルな単一exe。インストーラーもアカウントもテレメトリもなし
-- UIは20言語、Windowsの表示言語から自動判定
+- ドライバー本体だけをインストールします。NVIDIA AppもGeForce Experienceも入りません
+- Game Ready／Studioの両方に対応しています。WHQL版のみを対象とし、ベータ版は除外します
+- ダウンロード先はNVIDIA公式（`*.download.nvidia.com`）のみです。実行前にAuthenticode署名を検証します
+- トレイ常駐が6時間ごとにチェックし、新版が出たらバルーン通知します（同じ版は1回だけです）
+- GUIにはダウンロード進捗が表示されます。CLIはJSON出力と終了コードでスクリプト連携が可能です
+- クリーンインストール、HD Audio、PhysXのオプションがあります
+- ポータブルな単一exeです。インストーラー版も用意しています。アカウントもテレメトリもありません
+- UIは20言語で、Windowsの表示言語から自動判定します
 
 ### 使い方
 
 ```
-nvup                 更新を確認して、新しければ聞いてからインストール
-nvup --check         確認だけ。更新があれば終了コード2
+nvup                 更新を確認して、新しければ確認してからインストール
+nvup --check         確認のみ。更新があれば終了コード2
 nvup --yes           確認なしで更新
 nvup --studio        Studioドライバーを対象にする
-nvup --clean         クリーンインストール（設定が初期化される）
-nvup --with-hdaudio  HD Audioも入れる
-nvup --with-physx    PhysXも入れる
-nvup --download-only ダウンロードと署名検証だけ
-nvup --force         同じ版でも入れ直す
-nvup --json          --check の結果をJSONで出す
+nvup --clean         クリーンインストール（設定が初期化されます）
+nvup --with-hdaudio  HD Audioもインストール
+nvup --with-physx    PhysXもインストール
+nvup --download-only ダウンロードと署名検証のみ
+nvup --force         同じ版でも再インストール
+nvup --json          --check の結果をJSONで出力
 nvup --notify        更新があればトースト通知（同じ版は1回だけ）
 nvup --install-task  毎日12:00とログオン時に --notify するタスクを登録
 nvup --remove-task   そのタスクを削除
@@ -195,43 +195,43 @@ nvup --remove-tray   常駐と自動起動を解除
 nvup --lang <コード> UI言語を指定（既定: 自動判定）
 ```
 
-ダブルクリックでも動く。更新があれば y/N を聞いてくる。
+ダブルクリックでも動作します。更新がある場合は y/N で確認します。
 
-`--install-tray` を一度実行すると、nvup本体を `%LOCALAPPDATA%\Programs\nvup\` に置いて、タスクトレイ（通知領域）に常駐するようになる。ログオン時にタスクスケジューラ経由で自動起動し（conhost --headless 経由なのでコンソールは出ない）、起動10秒後と以後6時間ごとに更新をチェックする。新しいドライバーが出ていたらバルーン通知が出て、クリックすると更新用のコンソールが開く。同じバージョンでは1回しか通知しない。
+`--install-tray` を一度実行すると、nvup本体が `%LOCALAPPDATA%\Programs\nvup\` に配置され、タスクトレイ（通知領域）に常駐するようになります。ログオン時にタスクスケジューラ経由で自動起動し（conhost --headless 経由のためコンソールは表示されません）、起動10秒後と以後6時間ごとに更新をチェックします。新しいドライバーが出ている場合はバルーン通知が表示され、クリックすると更新用のコンソールが開きます。同じバージョンでは1回だけ通知します。
 
-スタートメニューにも「nvup」が出る。開くとGUIウィンドウが出て、GPU名、現在の版と最新版、状態が一目で分かる。「チェック」「アップデートする」「リリース詳細」のボタンと、Studio／クリーン／HD Audio／PhysXのチェックボックス、ダウンロード進捗バーとログ付き。更新はGUIの中で完結する（UACの許可だけ必要）。ウィンドウを閉じてもトレイ常駐は続く。
+スタートメニューにも「nvup」が追加されます。開くとGUIウィンドウが表示され、GPU名、現在の版と最新版、状態が一目で分かります。「チェック」「アップデートする」「リリース詳細」のボタンと、Studio／クリーン／HD Audio／PhysXのチェックボックス、ダウンロード進捗バーとログを備えています。更新はGUIの中で完結します（UACの許可のみ必要です）。ウィンドウを閉じてもトレイ常駐は続きます。
 
-トレイアイコンは緑の丸に白いNで、左クリックでGUIが開く。右クリックで「開く」「今すぐチェック」「アップデートする」「リリース詳細を開く」「終了」。アイコンにマウスを乗せると現在の版と最新版が出る。Windowsの仕様で最初は「^」の隠れたアイコン側に入ることがあるので、常に見たい場合はタスクバー設定でピン留めする。
+トレイアイコンは緑の丸に白いNで、左クリックでGUIが開きます。右クリックでは「開く」「今すぐチェック」「アップデートする」「リリース詳細を開く」「終了」を選べます。アイコンにマウスを乗せると現在の版と最新版が表示されます。Windowsの仕様で、最初は「^」の隠れたアイコン側に入ることがあります。常に見たい場合はタスクバー設定でピン留めしてください。
 
-常駐をやめる時は `nvup --remove-tray`。常駐なしで通知だけ欲しい場合は `--install-task`（毎日12:00とログオン時にチェックしてトースト）もあるが、両方入れると通知が重なるので `--install-tray` 実行時にタスクの方は消える。
+常駐をやめる場合は `nvup --remove-tray` を実行してください。常駐なしで通知だけを受け取りたい場合は `--install-task`（毎日12:00とログオン時にチェックしてトースト通知）もありますが、両方を入れると通知が重なるため、`--install-tray` 実行時にタスクの方は削除されます。
 
 ### 言語
 
-日本語、英語、簡体字中国語、繁体字中国語、韓国語、スペイン語、ポルトガル語、フランス語、ドイツ語、イタリア語、ロシア語、ウクライナ語、アラビア語、ヒンディー語、インドネシア語、トルコ語、ポーランド語、オランダ語、ベトナム語、タイ語の20言語。
+日本語、英語、簡体字中国語、繁体字中国語、韓国語、スペイン語、ポルトガル語、フランス語、ドイツ語、イタリア語、ロシア語、ウクライナ語、アラビア語、ヒンディー語、インドネシア語、トルコ語、ポーランド語、オランダ語、ベトナム語、タイ語の20言語に対応しています。
 
-Windowsの表示言語で自動判定する。`--lang ko` や環境変数 `NVUP_LANG` で固定もできる。日本語と英語は手書きで、残り18言語は機械翻訳（`gen_i18n.py` で再生成できる）なので、言い回しが粗い所がある。修正歓迎。`--help` は日英のみ。
+Windowsの表示言語で自動判定します。`--lang ko` や環境変数 `NVUP_LANG` で固定することもできます。日本語と英語は手書きで、残り18言語は機械翻訳（`gen_i18n.py` で再生成できます）のため、言い回しが粗い所があります。修正の提案を歓迎します。`--help` は日英のみです。
 
 ### 中身
 
-1. `nvidia-smi` でGPU名と現在のドライバー版を読む。無ければWMIに落とす
-2. nvidia.comのドライバー検索が使っているカタログAPIで、GPU名を製品IDに変換する
-3. NVIDIAのAjaxDriverServiceに最新版を聞く（Game ReadyはWHQLのみ、ベータ除外）
-4. `*.download.nvidia.com` からWindows標準のcurl.exeでダウンロードする
-5. Authenticode署名が有効で、発行者がNVIDIAであることを確認する。違えば消して中止
-6. パッケージをtar.exeで展開し、`setup.exe -s -n Display.Driver` でドライバー本体だけをサイレントインストールする
+1. `nvidia-smi` でGPU名と現在のドライバー版を読みます。無ければWMIにフォールバックします
+2. nvidia.comのドライバー検索が使っているカタログAPIで、GPU名を製品IDに変換します
+3. NVIDIAのAjaxDriverServiceに最新版を問い合わせます（Game ReadyはWHQLのみ、ベータ除外）
+4. `*.download.nvidia.com` からWindows標準のcurl.exeでダウンロードします
+5. Authenticode署名が有効で、発行者がNVIDIAであることを確認します。異なる場合は削除して中止します
+6. パッケージをtar.exeで展開し、`setup.exe -s -n Display.Driver` でドライバー本体だけをサイレントインストールします
 
-手順6のスイッチはNVIDIA公式ドキュメントに載っているもので、Display.Driver以外のコンポーネントは入らない。NVIDIA AppもGeForce Experienceも入らない。既に入っているHD AudioやPhysXはそのまま残る（更新したい時だけ `--with-hdaudio` / `--with-physx`）。
+手順6のスイッチはNVIDIA公式ドキュメントに記載されているもので、Display.Driver以外のコンポーネントは入りません。NVIDIA AppもGeForce Experienceも入りません。既に入っているHD AudioやPhysXはそのまま残ります（更新したい場合のみ `--with-hdaudio` / `--with-physx` を指定してください）。
 
-インストール時だけUACで昇格する。ダウンロードと確認は通常権限でやる。
+UACで昇格するのはインストール時だけです。ダウンロードと確認は通常権限で行います。
 
-ダウンロード先は `Downloads\NVIDIA\`。成功したらインストーラーは消す（`--keep` で残せる）。失敗したら残すので、そのまま手動実行もできる。インストーラーのログは `%TEMP%\nvup-logs\`。
+ダウンロード先は `Downloads\NVIDIA\` です。成功したらインストーラーは削除します（`--keep` で残せます）。失敗した場合は残すので、そのまま手動実行もできます。インストーラーのログは `%TEMP%\nvup-logs\` に保存されます。
 
 ### 注意
 
-- 対応はGeForce系（RTX/GTX/TITAN）。Quadro/RTX PRO系はカタログ検索のフォールバックで拾える場合があるけど未検証
-- ノートPCはメーカー提供ドライバーの方が合う場合がある。nvupはNVIDIA公式の汎用ドライバーを入れる
-- クリーンインストールはNVIDIAの設定を初期化する。リフレッシュレートやG-Sync設定は入れ直し後に確認すること
-- 未署名exeなので、初回起動時にSmartScreenやNortonが警告を出すことがある
+- 対応はGeForce系（RTX/GTX/TITAN）です。Quadro/RTX PRO系はカタログ検索のフォールバックで拾える場合がありますが、未検証です
+- ノートPCではメーカー提供ドライバーの方が合う場合があります。nvupはNVIDIA公式の汎用ドライバーをインストールします
+- クリーンインストールはNVIDIAの設定を初期化します。リフレッシュレートやG-Sync設定は、入れ直した後に確認してください
+- 未署名exeのため、初回起動時にSmartScreenやNortonが警告を出すことがあります
 
 ### ビルド
 
@@ -239,7 +239,7 @@ Windowsの表示言語で自動判定する。`--lang ko` や環境変数 `NVUP_
 cargo build --release --target x86_64-pc-windows-gnu
 ```
 
-テストは `cargo test`。`--gpu` と `--current` を指定すれば、GPUのないマシンでも最新版チェックの経路だけ試せる。
+テストは `cargo test` です。`--gpu` と `--current` を指定すれば、GPUのないマシンでも最新版チェックの経路だけを試せます。
 
 ```
 nvup --check --gpu "NVIDIA GeForce RTX 3060 Ti" --current 621.01
@@ -248,28 +248,28 @@ nvup --check --gpu "NVIDIA GeForce RTX 3060 Ti" --current 621.01
 ### よくある質問
 
 **NVIDIA Appなしでドライバーを更新するには？**
-`nvup` を実行するだけ。GeForce GPUを検出し、NVIDIAに最新版を問い合わせ、公式パッケージをダウンロードして署名を検証し、ディスプレイドライバーだけをインストールする。NVIDIA AppもGeForce Experienceも入らない。
+`nvup` を実行するだけです。GeForce GPUを検出し、NVIDIAに最新版を問い合わせ、公式パッケージをダウンロードして署名を検証し、ディスプレイドライバーだけをインストールします。NVIDIA AppもGeForce Experienceも入りません。
 
-**GeForce Experienceなしで更新通知を受け取れる？**
-受け取れる。`nvup --install-tray` でトレイ常駐が6時間ごとにチェックし、新版が出たらバルーン通知する。
+**GeForce Experienceなしで更新通知を受け取れますか？**
+受け取れます。`nvup --install-tray` でトレイ常駐が6時間ごとにチェックし、新版が出たらバルーン通知します。
 
-**安全なの？**
-ダウンロード先はNVIDIA公式サーバーのみで、インストーラーを実行する前にAuthenticode署名が有効でNVIDIA発行であることを確認する。ソースは公開されていて、外部依存もない。
+**安全ですか？**
+ダウンロード先はNVIDIA公式サーバーのみで、インストーラーを実行する前にAuthenticode署名が有効でNVIDIA発行であることを確認します。ソースは公開されていて、外部依存もありません。
 
-**Game ReadyとStudio、どっち？**
-既定はGame Ready。Studioが欲しい場合は `--studio` かGUIのStudioチェック。
+**Game ReadyとStudio、どちらが対象ですか？**
+既定はGame Readyです。Studioが欲しい場合は `--studio` かGUIのStudioチェックを使ってください。
 
 **コマンドラインで最新版を確認するには？**
-`nvup --check` でGPU名、現在の版、最新版が出る。更新があれば終了コード2、`--json` でJSON出力もできる。
+`nvup --check` でGPU名、現在の版、最新版が表示されます。更新があれば終了コード2、`--json` でJSON出力もできます。
 
-**クリーンインストールはできる？**
-できる。`--clean` かGUIのクリーンチェック。NVIDIAの設定が初期化されるので、リフレッシュレートやG-Sync設定は入れ直し後に確認すること。
+**クリーンインストールはできますか？**
+できます。`--clean` かGUIのクリーンチェックを使ってください。NVIDIAの設定が初期化されるので、リフレッシュレートやG-Sync設定は入れ直した後に確認してください。
 
 ### ライセンス
 
-MIT。[LICENSE](LICENSE) を参照。
+MITです。[LICENSE](LICENSE) を参照してください。
 
-nvupはNVIDIAとは関係がない。NVIDIA、GeForce等の名称はNVIDIA Corporationのもの。
+nvupはNVIDIAとは関係がありません。NVIDIA、GeForce等の名称はNVIDIA Corporationのものです。
 
 ### 終了コード
 

@@ -2,3 +2,4 @@
 *.exe
 nvup-gui*.png
 __pycache__/
+*-setup.exe
