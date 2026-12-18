@@ -3,7 +3,6 @@
 **[English](#english)** | **[日本語](#日本語)**
 
 [![Release](https://img.shields.io/github/v/release/SEKITEI810/nvup)](https://github.com/SEKITEI810/nvup/releases)
-[![CI](https://github.com/SEKITEI810/nvup/actions/workflows/ci.yml/badge.svg)](https://github.com/SEKITEI810/nvup/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6)
 ![Rust](https://img.shields.io/badge/Rust-no%20crates-orange)
