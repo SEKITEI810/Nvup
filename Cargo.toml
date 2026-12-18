@@ -1,0 +1,18 @@
+[package]
+name = "nvup"
+version = "0.8.0"
+edition = "2021"
+description = "Lightweight NVIDIA GeForce driver updater for Windows without the NVIDIA App or GeForce Experience. GUI, tray notifications, CLI, 20 languages."
+license = "MIT"
+repository = "https://github.com/SEKITEI810/nvup"
+homepage = "https://github.com/SEKITEI810/nvup"
+readme = "README.md"
+keywords = ["nvidia", "driver", "windows", "updater"]
+categories = ["command-line-utilities", "os::windows-apis"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

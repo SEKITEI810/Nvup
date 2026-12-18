@@ -1,0 +1,4 @@
+/target
+*.exe
+nvup-gui*.png
+__pycache__/
